@@ -1,0 +1,46 @@
+[
+  {
+    "@context": "https://schema.org/",
+    "@type": "Restaurant",
+    "identifier": "9000001",
+    "_typ": "gastronomy",
+    "copyrightHolder": { "de": "Beispiel Tourismus www.tourismus.example", "en": "Example Tourism www.tourismus.example", "fr": null, "it": null },
+    "license": "CC BY-SA",
+    "category": { "Gastronomy": { "swissId": "" }, "Restaurants": { "swissId": "" }, "Italian": { "swissId": "" } },
+    "name": { "de": "Trattoria Beispiel", "en": "Trattoria Example", "fr": null, "it": "Trattoria Esempio" },
+    "textTeaser": { "de": "Hausgemachte Pasta mit Blick auf den See.", "en": "Home-made pasta with a view of the lake.", "fr": null, "it": null },
+    "description": { "de": "<p>Die Trattoria Beispiel kocht nach Rezepten aus der Region.</p>", "en": "<p>Trattoria Example cooks regional recipes.</p>", "fr": null, "it": null },
+    "price": { "de": "<p>Hauptgerichte ab CHF 24</p>", "en": null, "fr": null, "it": null },
+    "address": {
+      "addressCountry": "CH", "addressLocality": "Musterstadt", "postalCode": "8000", "streetAddress": "Seeweg 1",
+      "telephone": "+41 44 000 00 00", "email": "info@trattoria.example", "url": "https://trattoria.example/"
+    },
+    "geoCoordinates": { "latitude": 47.3667, "longitude": 8.55 },
+    "openingHours": ["Tu,We,Th 11:30:00-14:00:00", "Tu,We,Th 18:00:00-23:00:00", "Fr,Sa 18:00:00-00:00:00"],
+    "image": { "url": "https://bilder.example/trattoria/titel.jpg", "caption": { "de": "Terrasse am See", "en": "Lakeside terrace", "fr": null, "it": null } },
+    "photo": [ { "url": "https://bilder.example/trattoria/gastraum.jpg", "caption": { "de": null, "en": null, "fr": null, "it": null } } ],
+    "dateModified": "2026-11-13T09:03"
+  },
+  {
+    "@context": "https://schema.org/",
+    "@type": "Museum",
+    "identifier": "9000002",
+    "_typ": "poi",
+    "copyrightHolder": { "de": "Beispiel Tourismus www.tourismus.example", "en": "Example Tourism www.tourismus.example", "fr": null, "it": null },
+    "license": "CC BY-SA",
+    "category": { "Culture": { "swissId": "sui_02" }, "Museums": { "swissId": "" } },
+    "name": { "de": "Museum Beispiel", "en": "Example Museum", "fr": "Musée Exemple", "it": null },
+    "textTeaser": { "de": "Stadtgeschichte zum Anfassen.", "en": "Hands-on city history.", "fr": null, "it": null },
+    "description": { "de": "<p>Das Museum Beispiel zeigt die Geschichte der Stadt.</p>", "en": null, "fr": null, "it": null },
+    "price": { "de": null, "en": null, "fr": null, "it": null },
+    "address": {
+      "addressCountry": "CH", "addressLocality": "Musterstadt", "postalCode": "8001", "streetAddress": "Museumsplatz 2",
+      "telephone": null, "email": null, "url": "https://museum.example/"
+    },
+    "geoCoordinates": { "latitude": 47.37, "longitude": 8.54 },
+    "openingHours": ["Tu,We,Th,Fr,Sa,Su 10:00:00-17:00:00"],
+    "image": { "url": "https://bilder.example/museum/titel.jpg", "caption": { "de": null, "en": null, "fr": null, "it": null } },
+    "photo": [],
+    "dateModified": "2026-10-01T12:00"
+  }
+]

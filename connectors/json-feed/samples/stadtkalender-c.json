@@ -1,0 +1,37 @@
+[
+  {
+    "id": "c-101",
+    "reihe": "r-7",
+    "titel": "Sommerkonzert im Park",
+    "rubrik": "Musik",
+    "ort": "Stadtpark Musterstadt",
+    "beginn": "2027-07-03T19:30:00",
+    "bis": "21:30"
+  },
+  {
+    "id": "c-102",
+    "reihe": "r-7",
+    "titel": "Sommerkonzert im Park",
+    "rubrik": "Musik",
+    "ort": "Stadtpark Musterstadt",
+    "beginn": "2027-07-10T19:30:00",
+    "bis": "21:30"
+  },
+  {
+    "id": "c-103",
+    "reihe": "r-7",
+    "titel": "Sommerkonzert im Park",
+    "rubrik": "Musik",
+    "ort": "Stadtpark Musterstadt",
+    "beginn": "2027-07-17T19:30:00",
+    "bis": "24:00"
+  },
+  {
+    "id": "c-104",
+    "titel": "Stadtführung durch die Altstadt",
+    "rubrik": "Führung",
+    "ort": "Marktplatz Musterstadt",
+    "beginn": "2027-07-04T11:00:00",
+    "bis": "12:30"
+  }
+]

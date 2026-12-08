@@ -1,0 +1,99 @@
+{
+  "$schema": "../../schema/extension.schema.json",
+  "manifest_version": 1,
+  "id": "de.destination-one.connector.zuerich-open-data",
+  "name": "Zürich Open Data",
+  "version": "1.0.0",
+  "kind": "connector",
+  "runtime": "declarative",
+  "summary": "Unterkünfte, Gastronomie, Sehenswürdigkeiten und Freizeitangebote aus den offenen Daten von Zürich Tourismus übernehmen.",
+  "publisher": {
+    "name": "destination.one GmbH",
+    "url": "https://www.destination.one",
+    "email": "info@destination.one"
+  },
+  "license": "MIT",
+  "requires": { "onedata": ">=3.1" },
+  "categories": ["konnektor", "http_json", "open-data"],
+  "data_egress": false,
+  "connector": {
+    "base_kind": "http_json",
+    "source_system": "zuerich-open-data",
+    "config": {
+      "id_path": "identifier",
+      "urls": [
+        { "url": "https://www.zuerich.com/en/api/v2/data?id=71", "add": { "_typ": "accommodation" } },
+        { "url": "https://www.zuerich.com/en/api/v2/data?id=74", "add": { "_typ": "gastronomy" } },
+        { "url": "https://www.zuerich.com/en/api/v2/data?id=359", "add": { "_typ": "tour" } },
+        { "url": "https://www.zuerich.com/en/api/v2/data?id=73", "add": { "_typ": "poi" } },
+        { "url": "https://www.zuerich.com/en/api/v2/data?id=75", "add": { "_typ": "poi" } }
+      ],
+      "sync": {
+        "update_mode": "fields",
+        "lock_fields": true,
+        "delete_missing": true,
+        "create_status": "pending"
+      }
+    },
+    "mapping": "mapping.json",
+    "value_maps": {
+      "kategorien_poi": {
+        "Culture": ["kultur"],
+        "Museums": ["museum"],
+        "Churches": ["kirche-kloster"],
+        "Vantage Points": ["aussichtspunkt"],
+        "Nature": ["natur-landschaft"],
+        "Parks & Gardens": ["natur-landschaft"],
+        "Mountains": ["natur-landschaft"],
+        "Water": ["see"],
+        "Sport": ["sport-aktiv"],
+        "Climbing": ["kletterpark"],
+        "Swimming": ["schwimmbad-therme"],
+        "Wellness": ["schwimmbad-therme"],
+        "Skiing/Snowboarding": ["skigebiet"],
+        "Child-friendly": ["familienausflug"],
+        "Family-friendly": ["familienausflug"],
+        "Attractions": ["freizeit-erlebnis"],
+        "Shopping": ["freizeit-erlebnis"],
+        "Events": ["freizeit-erlebnis"],
+        "Nightlife": ["freizeit-erlebnis"],
+        "Place": []
+      },
+      "kategorien_unterkunft": {
+        "Hotels": ["hotel"],
+        "Campsites": ["camping"],
+        "Apartments": ["ferienwohnung"],
+        "Vacation Apartments": ["ferienwohnung"],
+        "B&Bs": ["pension"],
+        "Hostels": []
+      },
+      "kategorien_tour": {
+        "Hikes": ["wanderung"],
+        "Bike Tours": ["radtour"],
+        "Mountain Biking": ["mtb"]
+      },
+      "betriebsarten": {
+        "Restaurants": ["restaurant"],
+        "Restaurant & Bar": ["restaurant"],
+        "Bistro": ["restaurant"],
+        "Lunch": ["restaurant"],
+        "Dinner": ["restaurant"],
+        "Winery": [],
+        "Coffee Houses & Tea Rooms": ["cafe"],
+        "Bars & Lounges": [],
+        "Clubs & Discos": []
+      },
+      "kuechen": {
+        "Italian": ["italienisch"],
+        "Pizza": ["italienisch"],
+        "Pasta": ["italienisch"],
+        "International": ["international"],
+        "Vegetarian": ["vegetarisch"],
+        "Vegan friendly": ["vegetarisch"],
+        "Fish": ["fisch-wild"],
+        "Swiss Specialties": ["regional"]
+      }
+    },
+    "hint": "Offene Daten von Zürich Tourismus, ohne Zugangsdaten. Kategorien der Quelle ordnest du im Konnektor unter „Zuordnungen“ zu."
+  }
+}
