@@ -1,0 +1,20 @@
+{
+  "events": [
+    {
+      "nr": 2001,
+      "titel": "Stadtfest",
+      "untertitel": "Drei Tage Programm in der Innenstadt",
+      "beschreibung": "<p>Musik, Markt und Mitmachangebote.</p>",
+      "ort": { "name": "Marktplatz", "strasse": "Am Markt 3", "plz": "12345", "stadt": "Beispielstadt", "koordinate": "52.5211, 13.4102" },
+      "veranstalter": "Stadtmarketing Beispielstadt",
+      "termine": [
+        { "von": "2027-08-20T00:00:00", "bis": "2027-08-23T00:00:00", "preis": "0", "preisinfo": "Eintritt frei" },
+        { "von": "2027-08-21T22:00:00", "bis": "2027-08-21T00:45:00" }
+      ],
+      "bilder": [
+        { "url": "https://www.example.org/bilder/stadtfest.jpg", "titel": "© Stadtmarketing Beispielstadt" }
+      ],
+      "rubriken": ["Feste", "Märkte"]
+    }
+  ]
+}

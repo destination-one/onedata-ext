@@ -1,0 +1,23 @@
+[
+  {
+    "id": "a-1001",
+    "title": "Sommerkonzert im Park",
+    "texts": [
+      { "type": "text/html", "value": "<p>Ein Abend mit Musik unter freiem Himmel.</p>" },
+      { "type": "text/plain", "value": "Ein Abend mit Musik unter freiem Himmel." }
+    ],
+    "addresses": [
+      { "rel": "location", "name": "Stadtpark", "street": "Parkweg 1", "zip": "12345", "city": "Beispielstadt" },
+      { "rel": "organizer", "name": "Kulturverein Beispielstadt", "email": "info@kulturverein.example", "phone": "+49 30 000000" }
+    ],
+    "geo": { "latitude": "52.5200", "longitude": "13.4050" },
+    "intervals": [
+      { "start": "2027-06-12T19:30:00+02:00", "end": "2027-06-12T23:59:59+02:00", "hideEnd": true },
+      { "start": "2027-06-13T19:30:00+02:00", "end": "2027-06-13T22:00:00+02:00", "hideEnd": false }
+    ],
+    "images": [
+      { "url": "https://www.example.org/bilder/sommerkonzert.jpg", "caption": "Bühne im Stadtpark", "copyright": "Kulturverein Beispielstadt", "license": "CC-BY-SA" }
+    ],
+    "categories": ["Konzert", "Open Air"]
+  }
+]
