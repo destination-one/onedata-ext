@@ -132,8 +132,38 @@ Die Koordinate steht als „Breite, Länge“ in einem Text und wird mit `regex`
 
 **Grenzen:** Preise und Absagen je Termin kennt der Datentyp nur einmal je Veranstaltung – das Beispiel
 nimmt die Angaben des ersten Termins. Bilder ohne Lizenzangabe werden übernommen, aber erst nach eurer
-Prüfung ausgespielt. Liefert eine Quelle je Termin einen eigenen Datensatz, lässt sich das mit dieser
-Vorlage noch nicht zu einer Veranstaltung zusammenfassen.
+Prüfung ausgespielt.
+
+### Beispiel: ein Datensatz je Termin
+
+Manche Quellen liefern jede Aufführung als eigenen Datensatz (`samples/stadtkalender-c.json`). `group` in der
+Konfiguration des Konnektors (Reiter Verbindung, Ansicht JSON) fasst sie nach dem Abruf zu einer Veranstaltung zusammen:
+
+```json
+"group": { "by": "reihe", "as": "termine", "sort": "beginn" }
+```
+
+Datensätze mit derselben `reihe` werden einer; der früheste liefert Titel und Beschreibung, alle Mitglieder
+stehen als Liste in `termine`. Datensätze ohne `reihe` bleiben einzeln und stehen ebenfalls in `termine` –
+dasselbe Mapping gilt für beide:
+
+```json
+{
+  "entity_type": "event",
+  "fields": [
+    { "target": "designation", "source": "titel", "required": true },
+    { "target": "name", "i18n": { "de-DE": "titel" } },
+    { "target": "dates", "convert": "dates", "source": "termine[*]",
+      "options": { "start": "beginn", "end_time": "bis", "timezone": "Europe/Berlin" } },
+    { "target": "venue.name", "source": "ort" },
+    { "target": "categories", "source": "rubrik", "lookup": "kategorien" }
+  ]
+}
+```
+
+Die Reihe wird die externe ID der Veranstaltung (`id` im Mapping entfällt). Hat die Quelle keine Reihen-ID,
+gruppiert `"by": ["titel", "ort"]` mit `"id": "hash"` nach gleichen Texten – ändert die Quelle den Titel,
+entsteht dann eine neue Veranstaltung. Zusammenfassen gibt es nicht zusammen mit einem Delta-Abruf.
 
 Die vollständige Referenz der Mapping-Regeln steht in der one.data-Dokumentation (Entwicklerhandbuch,
 Abschnitt Mapping).

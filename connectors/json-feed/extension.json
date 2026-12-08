@@ -3,7 +3,7 @@
   "manifest_version": 1,
   "id": "de.destination-one.connector.json-feed",
   "name": "JSON-Feed",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "kind": "connector",
   "runtime": "declarative",
   "summary": "Allgemeine Vorlage: einen JSON-Feed per Adresse abrufen und mit einem eigenen Mapping übernehmen.",
