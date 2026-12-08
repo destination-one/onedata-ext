@@ -42,9 +42,66 @@
       "properties": {
         "base_kind": { "enum": ["http_json", "xml", "ogc_features", "push"] },
         "source_system": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_.:-]*$" },
-        "config": { "type": "object" },
+        "config": {
+          "type": "object",
+          "description": "Vorbelegung des Konnektors. Platzhalter {{config.schluessel}} setzen Einstellungen aus config_schema ein (nicht in *_ref und sync).",
+          "properties": {
+            "url": { "type": "string" },
+            "urls": {
+              "description": "Nur http_json: mehrere Abruf-Adressen statt url, alle auf demselben Server. add = feste Felder je Datensatz dieser Adresse.",
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 20,
+              "items": {
+                "oneOf": [
+                  { "type": "string" },
+                  {
+                    "type": "object",
+                    "required": ["url"],
+                    "properties": { "url": { "type": "string" }, "add": { "type": "object" } },
+                    "additionalProperties": false
+                  }
+                ]
+              }
+            },
+            "filter": { "type": "object", "description": "Bedingung wie when im Mapping; nicht passende Datensätze werden übersprungen." },
+            "sync": {
+              "type": "object",
+              "properties": {
+                "delete_missing": { "type": "boolean" },
+                "max_delete_ratio": { "type": "number", "minimum": 0, "maximum": 1 },
+                "update_mode": { "enum": ["merge", "fields"] },
+                "lock_fields": { "type": "boolean" },
+                "create_status": { "enum": ["draft", "pending", "published"] }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
         "mapping": { "type": "string" },
-        "hint": { "type": "string" }
+        "hint": { "type": "string" },
+        "allowed_hosts": {
+          "description": "Hosts, die ein Platzhalter im Host der Adresse ergeben darf (api.example.org oder *.example.org).",
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "value_maps": {
+          "description": "Standard-Zuordnungen je Liste: Quellwert → Kategorien (Katalog-ID bzw. Slug); leere Liste = bekannt, aber offen.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": {
+              "oneOf": [
+                { "type": "array", "items": { "type": "string" } },
+                {
+                  "type": "object",
+                  "properties": { "label": { "type": "string" }, "categories": { "type": "array", "items": { "type": "string" } } },
+                  "additionalProperties": false
+                }
+              ]
+            }
+          }
+        }
       }
     },
     "export": {

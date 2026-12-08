@@ -1,0 +1,42 @@
+{
+  "entity_type": {
+    "source": "_typ",
+    "map": { "accommodation": "accommodation", "gastronomy": "gastronomy", "tour": "tour", "poi": "poi" }
+  },
+  "id": "identifier",
+  "fields": [
+    { "target": "designation", "coalesce": ["name.de", "name.en", "name.fr", "name.it"], "transform": ["trim"], "required": true },
+    { "target": "name", "i18n": { "de-DE": "name.de", "en-GB": "name.en", "fr-FR": "name.fr", "it-IT": "name.it" }, "transform": ["trim"], "required": true },
+    { "target": "texts.teaserSummer", "i18n": { "de-DE": "textTeaser.de", "en-GB": "textTeaser.en", "fr-FR": "textTeaser.fr", "it-IT": "textTeaser.it" }, "transform": ["strip_html"] },
+    { "target": "texts.descriptionSummer", "i18n": { "de-DE": "description.de", "en-GB": "description.en", "fr-FR": "description.fr", "it-IT": "description.it" } },
+    { "target": "prices.info", "i18n": { "de-DE": "price.de", "en-GB": "price.en", "fr-FR": "price.fr", "it-IT": "price.it" }, "transform": ["strip_html"],
+      "when": { "path": "_typ", "in": ["poi", "gastronomy"] } },
+
+    { "target": "address.street", "source": "address.streetAddress", "transform": ["trim"], "when": { "path": "_typ", "not_equals": "tour" } },
+    { "target": "address.postalCode", "source": "address.postalCode", "transform": ["string", "trim"], "when": { "path": "_typ", "not_equals": "tour" } },
+    { "target": "address.city", "source": "address.addressLocality", "transform": ["trim"], "when": { "path": "_typ", "not_equals": "tour" } },
+    { "target": "address.countryCode", "source": "address.addressCountry", "when": { "path": "_typ", "not_equals": "tour" } },
+    { "target": "contact.phone", "source": "address.telephone", "transform": ["trim"], "when": { "path": "_typ", "not_equals": "tour" } },
+    { "target": "contact.email", "source": "address.email", "transform": ["trim"], "when": { "path": "_typ", "not_equals": "tour" } },
+    { "target": "contact.website", "i18n": { "de-DE": "address.url" }, "transform": ["trim"], "when": { "path": "_typ", "not_equals": "tour" } },
+
+    { "target": "geo.latitude", "source": "geoCoordinates.latitude", "transform": ["float"], "required": true },
+    { "target": "geo.longitude", "source": "geoCoordinates.longitude", "transform": ["float"], "required": true },
+
+    { "target": "openingHours", "convert": "opening_hours", "source": "openingHours[*]", "options": { "text": "." },
+      "when": { "path": "_typ", "not_equals": "tour" } },
+
+    { "target": "media", "each": ["image", "photo[*]"], "fields": [
+        { "target": "url", "source": "url", "required": true },
+        { "target": "title", "i18n": { "de-DE": "caption.de", "en-GB": "caption.en", "fr-FR": "caption.fr", "it-IT": "caption.it" } },
+        { "target": "copyright", "coalesce": ["$.copyrightHolder.de", "$.copyrightHolder.en"] },
+        { "target": "license", "source": "$.license",
+          "map": { "CC BY-SA": "cc-by-sa-4.0", "CC BY-NC-ND": "cc-by-nc-nd-4.0", "CC BY-NC": "cc-by-nc-4.0" }, "unmapped": "drop" } ] },
+
+    { "target": "categories", "source": "category[@key]", "lookup": "kategorien_poi", "when": { "path": "_typ", "equals": "poi" } },
+    { "target": "categories", "source": "category[@key]", "lookup": "kategorien_unterkunft", "when": { "path": "_typ", "equals": "accommodation" } },
+    { "target": "categories", "source": "category[@key]", "lookup": "kategorien_tour", "when": { "path": "_typ", "equals": "tour" } },
+    { "target": "businessTypes", "source": "category[@key]", "lookup": "betriebsarten", "when": { "path": "_typ", "equals": "gastronomy" } },
+    { "target": "cuisineTypes", "source": "category[@key]", "lookup": "kuechen", "when": { "path": "_typ", "equals": "gastronomy" } }
+  ]
+}
