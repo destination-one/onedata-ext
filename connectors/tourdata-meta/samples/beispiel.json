@@ -1,0 +1,49 @@
+{
+  "status": "OK",
+  "count": 2,
+  "overallcount": 2,
+  "items": [
+    {
+      "global_id": "beispiel_gastro_1001",
+      "id": "1001",
+      "title": "Gasthaus Beispiel",
+      "type": "Gastro",
+      "categories": ["Gasthaus/Wirtshaus", "Restaurant"],
+      "cuisine_types": ["Regional"],
+      "texts": [
+        { "rel": "teaser", "type": "text/html", "value": "<p>Regionale Küche mit Gastgarten.</p>" },
+        { "rel": "details", "type": "text/html", "value": "<p>Das Gasthaus Beispiel kocht mit Zutaten aus der Umgebung.</p>" }
+      ],
+      "country": "AT", "city": "Musterdorf", "zip": "4000", "street": "Dorfplatz 1", "district": "Musterbezirk",
+      "web": "https://www.gasthaus.example", "phone": "+43 000 000000", "email": "info@gasthaus.example",
+      "geo": { "main": { "latitude": 48.3, "longitude": 14.3 }, "entry": [], "attributes": [] },
+      "media_objects": [
+        { "rel": "default", "url": "https://bilder.example/gasthaus.jpg", "type": "image/jpeg", "source": "Beispiel Tourismus", "license": "CC-BY", "value": "Gastgarten" }
+      ],
+      "timeIntervals": [
+        { "weekdays": [3, 4, 5, 6, 0], "start": "2027-01-04T11:30:00+01:00", "end": "2027-01-04T21:00:00+01:00", "repeatUntil": "2099-01-04T11:30:00+01:00", "tz": "Europe/Berlin", "freq": 2, "interval": 1 }
+      ],
+      "numbers": [], "attributes": [], "features": [], "addresses": []
+    },
+    {
+      "global_id": "beispiel_event_2001",
+      "id": "2001",
+      "title": "Sommerkonzert am See",
+      "name": "Seebühne Musterdorf",
+      "type": "Event",
+      "categories": ["Musikveranstaltung", "Konzert"],
+      "texts": [
+        { "rel": "details", "type": "text/html", "value": "<p>Ein Abend mit Musik am Wasser.</p>" },
+        { "rel": "price", "type": "text/html", "value": "<p>Eintritt frei.</p>" }
+      ],
+      "country": "AT", "city": "Musterdorf", "zip": "4000", "street": "Seeweg 2", "district": "Musterbezirk",
+      "geo": { "main": { "latitude": 48.31, "longitude": 14.31 }, "entry": [], "attributes": [] },
+      "media_objects": [],
+      "timeIntervals": [
+        { "weekdays": [], "start": "2027-07-10T19:30:00+02:00", "end": "2027-07-10T22:00:00+02:00", "tz": "Europe/Berlin" },
+        { "weekdays": [5], "start": "2027-07-16T19:30:00+02:00", "end": "2027-07-16T22:00:00+02:00", "repeatUntil": "2027-08-27T22:00:00+02:00", "tz": "Europe/Berlin", "freq": 2, "interval": 1 }
+      ],
+      "numbers": [], "attributes": [], "features": [], "addresses": []
+    }
+  ]
+}

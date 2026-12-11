@@ -1,0 +1,382 @@
+{
+  "$schema": "../../schema/extension.schema.json",
+  "manifest_version": 1,
+  "id": "de.destination-one.connector.tourdata-meta",
+  "name": "tourdata.meta",
+  "version": "1.3.0",
+  "kind": "connector",
+  "runtime": "declarative",
+  "summary": "Unterkünfte, Veranstaltungen, Gastronomie, Touren und Ausflugsziele aus tourdata.meta übernehmen.",
+  "publisher": {
+    "name": "destination.one GmbH",
+    "url": "https://www.destination.one",
+    "email": "info@destination.one"
+  },
+  "license": "MIT",
+  "requires": {
+    "onedata": ">=3.0.14"
+  },
+  "categories": [
+    "konnektor",
+    "http_json"
+  ],
+  "data_egress": false,
+  "config_schema": {
+    "type": "object",
+    "required": [
+      "experience"
+    ],
+    "properties": {
+      "experience": {
+        "type": "string",
+        "title": "Experience",
+        "description": "Kennung des Datenbestands bei tourdata.meta (Parameter experience)."
+      }
+    }
+  },
+  "connector": {
+    "base_kind": "http_json",
+    "source_system": "tourdata-meta",
+    "config": {
+      "items_path": "items",
+      "id_path": "global_id",
+      "urls": [
+        {
+          "url": "https://meta-ai.tourdata.at/meta/search?template=ET2014A.json&experience={{config.experience}}&mkt=de&type=Hotel",
+          "add": {
+            "_typ": "accommodation"
+          }
+        },
+        {
+          "url": "https://meta-ai.tourdata.at/meta/search?template=ET2014A.json&experience={{config.experience}}&mkt=de&type=Event",
+          "add": {
+            "_typ": "event"
+          }
+        },
+        {
+          "url": "https://meta-ai.tourdata.at/meta/search?template=ET2014A.json&experience={{config.experience}}&mkt=de&type=Gastro",
+          "add": {
+            "_typ": "gastronomy"
+          }
+        },
+        {
+          "url": "https://meta-ai.tourdata.at/meta/search?template=ET2014A.json&experience={{config.experience}}&mkt=de&type=Tour",
+          "add": {
+            "_typ": "tour"
+          }
+        },
+        {
+          "url": "https://meta-ai.tourdata.at/meta/search?template=ET2014A.json&experience={{config.experience}}&mkt=de&type=POI",
+          "add": {
+            "_typ": "poi"
+          }
+        }
+      ],
+      "since_param": "since",
+      "paging": {
+        "type": "offset",
+        "param": "offset",
+        "size": 200,
+        "size_param": "limit",
+        "total_path": "overallcount"
+      },
+      "max_pages": 150,
+      "max_seconds": 3600,
+      "retry": {
+        "attempts": 3,
+        "wait_seconds": 5
+      },
+      "auth": {
+        "type": "query",
+        "name": "licensekey"
+      },
+      "filter": {
+        "any": [
+          {
+            "path": "_typ",
+            "not_equals": "event"
+          },
+          {
+            "path": "timeIntervals[0].start"
+          }
+        ]
+      },
+      "sync": {
+        "update_mode": "fields",
+        "lock_fields": true,
+        "delete_missing": true,
+        "create_status": "pending",
+        "full_every_hours": 24
+      }
+    },
+    "mapping": "mapping.json",
+    "value_maps": {
+      "kategorien_poi": {
+        "Sehenswürdigkeiten": [
+          "kultur"
+        ],
+        "Bauwerke/Gebäude": [
+          "kultur"
+        ],
+        "Kultureinrichtungen": [
+          "kultur"
+        ],
+        "Museum/Sammlung": [
+          "museum"
+        ],
+        "Galerie": [
+          "museum"
+        ],
+        "Schloss": [
+          "burg-schloss"
+        ],
+        "Burg": [
+          "burg-schloss"
+        ],
+        "Kirche/Dom/Basilika": [
+          "kirche-kloster"
+        ],
+        "Kloster/Stift": [
+          "kirche-kloster"
+        ],
+        "Kapelle/Marterl": [
+          "kirche-kloster"
+        ],
+        "Natur-Sehenswürdigkeiten": [
+          "natur-landschaft"
+        ],
+        "Naturdenkmal": [
+          "natur-landschaft"
+        ],
+        "Nationalpark/Naturpark/Naturschutzgebiet": [
+          "naturpark"
+        ],
+        "Aussichtswarte/Aussichtspunkt/Aussichtsturm": [
+          "aussichtspunkt"
+        ],
+        "See/Teich": [
+          "see"
+        ],
+        "Badegewässer": [
+          "see"
+        ],
+        "Badeplatz": [
+          "see"
+        ],
+        "Sporteinrichtungen": [
+          "sport-aktiv"
+        ],
+        "Freizeitsport-Einrichtungen": [
+          "sport-aktiv"
+        ],
+        "Wassersport-Einrichtungen": [
+          "sport-aktiv"
+        ],
+        "Wintersport-Einrichtungen": [
+          "sport-aktiv"
+        ],
+        "Kletterhalle": [
+          "kletterpark"
+        ],
+        "Skigebiet": [
+          "skigebiet"
+        ],
+        "Freizeiteinrichtungen": [
+          "freizeit-erlebnis"
+        ],
+        "Themenpark/Freizeitpark": [
+          "freizeitpark"
+        ],
+        "Tierpark/Wildpark/Zoo": [
+          "familienausflug"
+        ],
+        "Kinderspielplatz": [
+          "familienausflug"
+        ],
+        "Erlebnisbad/Freibad/Strandbad": [
+          "schwimmbad-therme"
+        ],
+        "Hallenbad": [
+          "schwimmbad-therme"
+        ],
+        "Therme/Heilbad": [
+          "schwimmbad-therme"
+        ],
+        "Einkaufen": [],
+        "Infrastruktur": [],
+        "Dienstleistungen": [],
+        "Öffentliche Einrichtungen": []
+      },
+      "kategorien_event": {
+        "Musikveranstaltung": [
+          "musik"
+        ],
+        "Konzert": [
+          "musik"
+        ],
+        "Festival": [
+          "musik"
+        ],
+        "Fest": [
+          "feste-maerkte"
+        ],
+        "Stadt-, Orts-, Vereinsfest": [
+          "feste-maerkte"
+        ],
+        "Markt, Messe": [
+          "feste-maerkte"
+        ],
+        "Brauchtumsveranstaltung": [
+          "feste-maerkte"
+        ],
+        "Vergnügungsveranstaltung": [
+          "feste-maerkte"
+        ],
+        "Weihnachts-, Adventveranstaltung": [
+          "weihnachtsmarkt"
+        ],
+        "Sportveranstaltung": [
+          "sport"
+        ],
+        "Kabarett": [
+          "kultur-theater"
+        ],
+        "Theater": [
+          "kultur-theater"
+        ],
+        "Ausstellung": [
+          "kultur-theater"
+        ],
+        "Vorträge": [
+          "kultur-theater"
+        ],
+        "Führungen, Fahrten, Touren": [
+          "fuehrungen"
+        ],
+        "Führung": [
+          "fuehrungen"
+        ],
+        "Stadtführung": [
+          "fuehrungen"
+        ],
+        "geführte Wanderung": [
+          "fuehrungen"
+        ]
+      },
+      "kategorien_tour": {
+        "Wanderweg": [
+          "wanderung"
+        ],
+        "Nordic-Walking-Strecke, Laufstrecke": [
+          "wanderung"
+        ],
+        "Themenstraße": [
+          "wanderung"
+        ],
+        "Rad-Tour": [
+          "radtour"
+        ],
+        "E-Bike-Tour": [
+          "radtour"
+        ],
+        "Gravelbike-Tour": [
+          "radtour"
+        ],
+        "Rennrad-Tour": [
+          "radtour"
+        ],
+        "Mountainbike-Tour": [
+          "mtb"
+        ],
+        "Loipe": [
+          "winterwandern"
+        ]
+      },
+      "kategorien_unterkunft": {
+        "Hotel": [
+          "hotel"
+        ],
+        "Gasthof": [
+          "pension"
+        ],
+        "Pension": [
+          "pension"
+        ],
+        "Privatzimmer": [
+          "pension"
+        ],
+        "Ferienwohnung": [
+          "ferienwohnung"
+        ],
+        "Ferienhaus": [
+          "ferienwohnung"
+        ],
+        "Bauernhof": [
+          "bauernhof"
+        ],
+        "Campingplatz": [
+          "camping"
+        ],
+        "Unterkünfte": []
+      },
+      "betriebsarten": {
+        "Restaurant": [
+          "restaurant"
+        ],
+        "Pizzeria": [
+          "restaurant"
+        ],
+        "Gasthaus/Wirtshaus": [
+          "gasthof"
+        ],
+        "Kaffeehaus/Café": [
+          "cafe"
+        ],
+        "Konditorei": [
+          "cafe"
+        ],
+        "Eisdiele/Eissalon": [
+          "cafe"
+        ],
+        "Buffet/Imbiss/Fastfood": [
+          "imbiss"
+        ],
+        "Jausenstation": [
+          "imbiss"
+        ],
+        "Almwirtschaft/Hütte": [
+          "berghuette"
+        ],
+        "Bergrestaurant": [
+          "berghuette"
+        ]
+      },
+      "kuechen": {
+        "Regional": [
+          "regional"
+        ],
+        "Österreichisch": [
+          "regional"
+        ],
+        "International": [
+          "international"
+        ],
+        "Vegetarisch": [
+          "vegetarisch"
+        ],
+        "Vegan": [
+          "vegetarisch"
+        ],
+        "Italienisch": [
+          "italienisch"
+        ],
+        "Mediterran": [
+          "international"
+        ],
+        "nicht spezifiziert": [],
+        "Sonstiges": []
+      }
+    },
+    "hint": "Experience in den Einstellungen der Extension eintragen, Lizenzschlüssel im Konnektor unter Zugangsdaten. Kategorien der Quelle ordnest du im Reiter Zuordnungen deinen eigenen zu."
+  }
+}
