@@ -72,7 +72,9 @@
                 "max_delete_ratio": { "type": "number", "minimum": 0, "maximum": 1 },
                 "update_mode": { "enum": ["merge", "fields"] },
                 "lock_fields": { "type": "boolean" },
-                "create_status": { "enum": ["draft", "pending", "published"] }
+                "create_status": { "enum": ["draft", "pending", "published"] },
+                "geocode": { "type": "boolean" },
+                "full_every_hours": { "type": "integer", "minimum": 0, "maximum": 8760, "description": "Nur mit Delta-Abruf (since_param bzw. {{since}}): nach so vielen Stunden wieder ein Vollimport. Standard 168, 0 = nie." }
               },
               "additionalProperties": false
             }
